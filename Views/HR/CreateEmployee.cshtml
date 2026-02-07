@@ -1,0 +1,77 @@
+@model EMS.Models.Employee
+@{
+    ViewData["Title"] = "New Hire Registration";
+    Layout = "_DashboardLayout";
+}
+
+<div style="max-width: 850px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+        <div>
+            <h1 style="margin: 0; font-size: 2.2rem;">Add <span style="color: var(--primary);">Employee</span></h1>
+            <p style="color: var(--text-dim); margin-top: 5px;">Register a new workforce member in the system.</p>
+        </div>
+        <a asp-action="EmployeeManagement" class="btn-modern btn-glass">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <form asp-action="CreateEmployee" method="post" style="background: var(--card-bg); border: 1px solid var(--border); padding: 45px; border-radius: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+        @Html.AntiForgeryToken()
+        
+        <div style="grid-column: span 2;">
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Full Name</label>
+            <input asp-for="FullName" class="dashboard-input" placeholder="e.g. Rahul Sharma" required>
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Email Identity</label>
+            <input asp-for="Email" type="email" class="dashboard-input" placeholder="rahul@ems.com" required>
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Designation</label>
+            <input asp-for="Position" class="dashboard-input" placeholder="Senior Developer" required>
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Business Unit</label>
+            <select asp-for="Department" class="dashboard-input" required>
+                <option value="IT">IT & Systems</option>
+                <option value="HR">Human Resources</option>
+                <option value="Finance">Corporate Finance</option>
+                <option value="Operations">Operations Management</option>
+                <option value="Marketing">Growth & Marketing</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Annual Package (₹)</label>
+            <input asp-for="Salary" type="number" class="dashboard-input" placeholder="1200000" required>
+        </div>
+
+        <div style="grid-column: span 2; margin-top: 25px;">
+            <button type="submit" class="btn-modern btn-primary-modern" style="width: 100%; padding: 20px; font-weight: 700; font-size: 1rem;">
+                <i class="fas fa-user-plus"></i> Initialize Onboarding
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .dashboard-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        padding: 15px 20px;
+        border-radius: 12px;
+        color: white;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    .dashboard-input:focus {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 20px rgba(58, 114, 255, 0.15);
+    }
+    option { background: #0a0c14; color: white; }
+</style>

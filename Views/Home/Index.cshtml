@@ -1,0 +1,177 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="hero section-padding" style="min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <div class="animate-pulse-soft" style="position: absolute; top: -10%; left: -10%; width: 500px; height: 500px; background: var(--secondary); filter: blur(150px); opacity: 0.1; z-index: -1;"></div>
+    
+    <div class="container-premium">
+        <div class="responsive-grid grid-cols-2" style="align-items: center;">
+            <div class="hero-content" data-reveal>
+                
+                <h1 style="font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.1; margin-bottom: 25px; font-weight: 700;">
+                    Manage Your <span class="text-gradient">Workforce</span><br>With Intelligence.
+                </h1>
+                <p style="font-size: 1.1rem; color: var(--text-dim); margin-bottom: 40px; max-width: 600px;">
+                    The all-in-one platform for employee management, payroll, and performance tracking. Built for modern enterprises that value efficiency and scale.
+                </p>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <button class="btn-modern btn-primary-modern" style="padding: 15px 40px; font-size: 1.1rem;">Get Started Now</button>
+                    <button class="btn-modern btn-glass" style="padding: 15px 40px; font-size: 1.1rem;"><i class="fas fa-play" style="margin-right: 10px;"></i> Watch Demo</button>
+                </div>
+            </div>
+            
+            <div class="hero-visual mobile-hide" style="position: relative; display: flex; justify-content: center; align-items: center;" data-reveal>
+                <div class="animate-float" style="width: 500px; height: 500px; background: var(--primary); filter: blur(150px); opacity: 0.15; position: absolute; border-radius: 50%;"></div>
+                <div class="glass-card-hover" style="background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 40px; width: 450px; transform: rotate(5deg); position: relative; z-index: 1; box-shadow: 0 50px 100px rgba(0,0,0,0.5);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h3 style="font-weight: 600;">Live Workforce Analysis</h3>
+                        <i class="fas fa-ellipsis-v" style="color: var(--text-dim);"></i>
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Active Projects</span>
+                            <span style="color: var(--primary);">85%</span>
+                        </div>
+                        <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden;">
+                            <div style="width: 85%; height: 100%; background: var(--primary);"></div>
+                        </div>
+                    </div>
+                     <div style="margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Engagement</span>
+                            <span style="color: var(--secondary);">92%</span>
+                        </div>
+                        <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden;">
+                            <div style="width: 92%; height: 100%; background: var(--secondary);"></div>
+                        </div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 15px; padding: 20px; display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary); display: flex; justify-content: center; align-items: center;">
+                            <i class="fas fa-users" style="color: white;"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1.2rem;">+120 New Records</h4>
+                            <p style="margin: 0; color: var(--text-dim); font-size: 0.8rem;">Syncing with Global DB...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-premium">
+        <div style="text-align: center; margin-bottom: 80px;" data-reveal>
+            <span class="glass-pill" style="margin-bottom: 15px;">Core capabilities</span>
+            <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px;">Powerful <span class="text-gradient">Features</span></h2>
+            <p style="color: var(--text-dim); max-width: 700px; margin: 0 auto;">Experience a comprehensive suite of tools designed to optimize every aspect of employee management.</p>
+        </div>
+        
+        <div class="responsive-grid grid-cols-3">
+            <div class="glass-card glass-card-hover" data-reveal>
+                <div style="width: 60px; height: 60px; border-radius: 15px; background: rgba(58, 114, 255, 0.1); display: flex; justify-content: center; align-items: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 25px;">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3 style="margin-bottom: 15px;">Smart Dashboard</h3>
+                <p style="color: var(--text-dim);">Real-time insights and analytics at your fingertips. Monitor progress and performance with ease.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover" data-reveal>
+                <div style="width: 60px; height: 60px; border-radius: 15px; background: rgba(168, 85, 247, 0.1); display: flex; justify-content: center; align-items: center; color: var(--secondary); font-size: 1.5rem; margin-bottom: 25px;">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h3 style="margin-bottom: 15px;">Automated Payroll</h3>
+                <p style="color: var(--text-dim);">Seamless payroll processing with integrated tax calculations and direct deposits.</p>
+            </div>
+            
+            <div class="glass-card glass-card-hover" data-reveal>
+                <div style="width: 60px; height: 60px; border-radius: 15px; background: rgba(20, 184, 166, 0.1); display: flex; justify-content: center; align-items: center; color: var(--accent); font-size: 1.5rem; margin-bottom: 25px;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="margin-bottom: 15px;">Advanced Security</h3>
+                <p style="color: var(--text-dim);">Enterprise-grade security protocols ensuring your company data remains private and protected.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mobile-hide" style="background: rgba(58, 114, 255, 0.03); padding: 80px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
+    <div class="container-premium">
+        <div style="text-align: center; margin-bottom: 50px;" data-reveal>
+            <h4 style="color: var(--text-dim); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem;">Trusted by Industry Leaders</h4>
+        </div>
+        <div style="display: flex; justify-content: space-around; align-items: center; opacity: 0.6; filter: grayscale(1); flex-wrap: wrap; gap: 40px;" data-reveal>
+            <i class="fab fa-google" style="font-size: 2.5rem;"></i>
+            <i class="fab fa-amazon" style="font-size: 2.5rem;"></i>
+            <i class="fab fa-microsoft" style="font-size: 2.5rem;"></i>
+            <i class="fab fa-apple" style="font-size: 2.5rem;"></i>
+            <i class="fab fa-facebook" style="font-size: 2.5rem;"></i>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-premium">
+        <div class="responsive-grid grid-cols-2" style="align-items: center;">
+            <div data-reveal>
+                <span class="glass-pill" style="margin-bottom: 15px;">Built for the future</span>
+                <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 30px;">Built with <span class="text-gradient">Modern Tech</span></h2>
+                <p style="color: var(--text-dim); font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                    Our platform is built on the latest technologies to ensure maximum performance, security, and scalability for your business.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="color: var(--primary); font-size: 1.1rem;"><i class="fas fa-bolt"></i></div>
+                        <span>Lightning Fast</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="color: var(--secondary); font-size: 1.1rem;"><i class="fas fa-layer-group"></i></div>
+                        <span>Scalable Arch</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="color: var(--accent); font-size: 1.1rem;"><i class="fas fa-code-branch"></i></div>
+                        <span>API First</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="color: var(--primary); font-size: 1.1rem;"><i class="fas fa-mobile-alt"></i></div>
+                        <span>PWA Ready</span>
+                    </div>
+                </div>
+            </div>
+            <div class="responsive-grid grid-cols-2" data-reveal>
+                <div class="glass-card" style="padding: 30px; text-align: center;">
+                    <i class="fab fa-dotnet" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h4 style="margin:0">.NET 9</h4>
+                </div>
+                <div class="glass-card" style="padding: 30px; text-align: center;">
+                     <i class="fas fa-database" style="font-size: 3rem; color: var(--secondary); margin-bottom: 15px;"></i>
+                    <h4 style="margin:0">SQL Server</h4>
+                </div>
+                <div class="glass-card" style="padding: 30px; text-align: center;">
+                     <i class="fab fa-js" style="font-size: 3rem; color: var(--accent); margin-bottom: 15px;"></i>
+                    <h4 style="margin:0">Modern JS</h4>
+                </div>
+                <div class="glass-card" style="padding: 30px; text-align: center;">
+                     <i class="fab fa-css3-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h4 style="margin:0">CSS3 & HSL</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-premium">
+        <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 40px; padding: 80px 5%; position: relative; overflow: hidden; box-shadow: 0 30px 60px rgba(58, 114, 255, 0.3);" data-reveal>
+            <div class="animate-pulse-soft" style="position: absolute; top: -50px; right: -50px; width: 300px; height: 300px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+            <h2 style="font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 25px; color: white;">Ready to transform your company?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; color: white; max-width: 700px; margin-left: auto; margin-right: auto;">Join thousands of businesses already scaling with EMS PRO.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-modern" style="background: white; color: var(--primary); padding: 15px 50px; font-weight: 700;">Get Started for Free</button>
+                <button class="btn-modern btn-glass" style="border-color: white; color: white; padding: 15px 50px;">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+</section>

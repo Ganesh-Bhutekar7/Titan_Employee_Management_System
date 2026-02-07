@@ -1,0 +1,113 @@
+@model IEnumerable<EMS.Models.Employee>
+@{
+    ViewData["Title"] = "Global Registry";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-premium">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 45px; flex-wrap: wrap; gap: 30px;" data-reveal>
+        <div>
+            <h1 style="margin: 0; font-size: 2.6rem; font-weight: 800; color: white;">Workforce <span class="text-gradient">Registry</span></h1>
+            <p style="color: var(--t-text-muted); margin-top: 8px; font-size: 1.1rem;">Full administrative oversight of active personnel across all global sectors.</p>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <a asp-action="Dashboard" class="btn-glass" style="padding: 15px 25px; font-size: 0.9rem;">
+                <i class="fas fa-chart-line"></i> ANALYTICS
+            </a>
+            <a asp-controller="Admin" asp-action="CreateHR" class="btn-primary-modern" style="padding: 15px 30px; font-weight: 800;">
+                <i class="fas fa-user-plus"></i> INITIALIZE HR
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="glass-card" style="background: hsla(142, 70%, 50%, 0.1); border-color: hsla(142, 70%, 50%, 0.3); color: var(--t-success); padding: 18px 30px; border-radius: 16px; margin-bottom: 40px; display: flex; align-items: center; gap: 15px; font-weight: 600;" data-reveal>
+            <i class="fas fa-check-double"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="glass-card" style="padding: 0; overflow: hidden;" data-reveal>
+        <div style="padding: 30px 35px; border-bottom: 1px solid var(--t-glass-border); display: flex; justify-content: space-between; align-items: center; background: var(--t-glass-bright);">
+            <h3 style="margin: 0; font-size: 1.3rem; font-weight: 800; color: white;">Live Personnel Data</h3>
+            <div class="glass-pill" style="padding: 8px 18px; font-size: 0.75rem;">
+                <i class="fas fa-database"></i> @Model.Count() PERS. ENROLLED
+            </div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="titan-table">
+                <thead>
+                    <tr>
+                        <th>PERSONNEL</th>
+                        <th>SECTOR</th>
+                        <th>VECTOR / POSITION</th>
+                        <th>COMPENSATION</th>
+                        <th style="text-align: center;">VECTORED CONTROL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var emp in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 18px;">
+                                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--t-primary), var(--t-secondary)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; box-shadow: 0 8px 16px rgba(0,0,0,0.3); font-size: 1.2rem;">
+                                        @emp.FullName.Substring(0, 1)
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700; color: white; font-size: 1.1rem; line-height: 1.2;">@emp.FullName</div>
+                                        <div style="font-size: 0.85rem; color: var(--t-text-muted);">@emp.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="glass-pill" style="padding: 8px 16px; font-size: 0.75rem; color: var(--t-primary); border-color: var(--t-primary-low);">
+                                    @emp.Department.ToUpper()
+                                </span>
+                            </td>
+                            <td>
+                                <div style="font-size: 1rem; color: var(--t-text-dim); font-weight: 600;">@emp.Position</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 800; color: var(--t-success); font-size: 1.1rem;">
+                                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--t-text-muted); opacity: 0.6; margin-right: 4px;">INR</span>@emp.Salary.ToString("N0")
+                                </div>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 15px; justify-content: center;">
+                                    <a asp-action="EditEmployee" asp-route-id="@emp.Id" class="action-btn-titan" title="Secure Edit">
+                                        <i class="fas fa-file-pen"></i>
+                                    </a>
+                                    <form asp-action="DeleteEmployee" asp-route-id="@emp.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn-titan btn-danger" title="Purge Record" onclick="return confirm('CRITICAL: Permanent wipe of personnel record. Proceed?')">
+                                            <i class="fas fa-trash-can"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .action-btn-titan {
+        width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+        border-radius: 14px; background: var(--t-glass-bright); border: 1px solid var(--t-glass-border); 
+        color: white; cursor: pointer; transition: var(--t-transition); text-decoration: none;
+    }
+    .action-btn-titan:hover { 
+        background: var(--t-primary); 
+        border-color: var(--t-primary);
+        transform: translateY(-5px); 
+        box-shadow: 0 15px 30px var(--t-primary-low);
+    }
+    .action-btn-titan.btn-danger:hover {
+        background: var(--t-error);
+        border-color: var(--t-error);
+        box-shadow: 0 15px 30px hsla(0, 100%, 67%, 0.3);
+    }
+</style>

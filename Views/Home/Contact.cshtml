@@ -1,0 +1,92 @@
+@model EMS.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Contact EMS PRO";
+}
+
+<section class="hero section-padding" style="min-height: 60vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <div class="animate-pulse-soft" style="position: absolute; top: 10%; right: 10%; width: 300px; height: 300px; background: var(--primary); filter: blur(150px); opacity: 0.1; z-index: -1;"></div>
+    <div class="container-premium">
+        <div class="responsive-grid grid-cols-2" style="align-items: center;">
+            <div data-reveal>
+                <div class="glass-pill" style="margin-bottom: 20px;"><span>Connect With Us</span></div>
+                <h1 style="font-size: clamp(2.5rem, 8vw, 3.5rem); margin-bottom: 25px;">Get in <span class="text-gradient">Touch</span></h1>
+                <p style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 40px;">Have questions? Our team is here to help you design the perfect workforce management strategy.</p>
+                
+                <div class="contact-info">
+                    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; color: var(--primary);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0;">Our Office</h4>
+                            <p style="margin: 0; color: var(--text-dim);">123 Tech Avenue, Silicon Valley, CA</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; color: var(--secondary);">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0;">Phone Number</h4>
+                            <p style="margin: 0; color: var(--text-dim);">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; color: var(--accent);">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0;">Email Address</h4>
+                            <p style="margin: 0; color: var(--text-dim);">hello@emspro.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="z-index: 10;" data-reveal>
+                <div class="glass-card" style="padding: 40px;">
+                    <form asp-action="Contact" method="post">
+                        <div style="text-align: left; margin-bottom: 25px;">
+                            <label asp-for="Name" style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Full Name</label>
+                            <input asp-for="Name" placeholder="John Doe" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; color: white; outline: none;">
+                        </div>
+                        <div style="text-align: left; margin-bottom: 25px;">
+                            <label asp-for="Email" style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Email Address</label>
+                            <input asp-for="Email" placeholder="name@company.com" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; color: white; outline: none;">
+                        </div>
+                        <div style="text-align: left; margin-bottom: 25px;">
+                            <label asp-for="Subject" style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Subject</label>
+                            <input asp-for="Subject" placeholder="How can we help?" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; color: white; outline: none;">
+                        </div>
+                        <div style="text-align: left; margin-bottom: 30px;">
+                            <label asp-for="Message" style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Message</label>
+                            <textarea asp-for="Message" rows="5" placeholder="Tell us more about your needs..." style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 15px; border-radius: 12px; color: white; outline: none; resize: none;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-modern btn-primary-modern" style="width: 100%; justify-content: center; padding: 18px;">Send Message <i class="fas fa-paper-plane" style="margin-left: 10px;"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-premium">
+        <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 60px; text-align: center;" data-reveal>Frequently Asked <span class="text-gradient">Questions</span></h2>
+        <div style="max-width: 900px; margin: 0 auto; text-align: left;">
+            <div class="glass-card glass-card-hover" style="padding: 30px; margin-bottom: 20px;" data-reveal>
+                <h4 style="margin-bottom: 10px; color: var(--primary);">How long does implementation take?</h4>
+                <p style="color: var(--text-dim);">Typically, most businesses are fully onboarded and running within 48 to 72 hours.</p>
+            </div>
+            <div class="glass-card glass-card-hover" style="padding: 30px; margin-bottom: 20px;" data-reveal>
+                <h4 style="margin-bottom: 10px; color: var(--secondary);">Is our data secure?</h4>
+                <p style="color: var(--text-dim);">Yes, we use enterprise-grade AES-256 encryption. Check our Security page for more details.</p>
+            </div>
+            <div class="glass-card glass-card-hover" style="padding: 30px;" data-reveal>
+                <h4 style="margin-bottom: 10px; color: var(--accent);">Can we export our data?</h4>
+                <p style="color: var(--text-dim);">Absolutely. You can export all your data to PDF, CSV, or Excel format at any time with one click.</p>
+            </div>
+        </div>
+    </div>
+</section>

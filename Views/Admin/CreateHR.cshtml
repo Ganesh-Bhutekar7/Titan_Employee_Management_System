@@ -1,0 +1,77 @@
+@model EMS.Models.AppUser
+@{
+    ViewData["Title"] = "New Officer Entry";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-premium" style="padding-top: 20px; padding-bottom: 40px;">
+    <div style="max-width: 650px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;" data-reveal>
+            <div>
+                <h1 style="margin: 0; font-size: 2.2rem; font-weight: 700;">Add <span class="text-gradient">HR Officer</span></h1>
+                <p style="color: var(--text-dim); margin-top: 5px;">Create a new administrative access profile for the security cluster.</p>
+            </div>
+            <a asp-action="UserManagement" class="btn-modern btn-glass">
+                <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back to Registry
+            </a>
+        </div>
+
+        <form asp-action="CreateHR" method="post" class="glass-card" style="padding: 45px; border-radius: 28px;" data-reveal>
+            @Html.AntiForgeryToken()
+            
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 12px; color: var(--text-dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Personal Designation</label>
+                <div style="position: relative;">
+                    <i class="fas fa-user" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input asp-for="FullName" class="dashboard-input" style="padding-left: 50px;" placeholder="e.g. Suman Gupta" required>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 12px; color: var(--text-dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Network Identifier</label>
+                <div style="position: relative;">
+                    <i class="fas fa-at" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--secondary);"></i>
+                    <input asp-for="Username" class="dashboard-input" style="padding-left: 50px;" placeholder="unique_username" required>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 40px;">
+                <label style="display: block; margin-bottom: 12px; color: var(--text-dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Security Protocol (Password)</label>
+                <div style="position: relative;">
+                    <i class="fas fa-key" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: #4cd137;"></i>
+                    <input asp-for="Password" type="password" class="dashboard-input" style="padding-left: 50px;" placeholder="••••••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-modern btn-primary-modern" style="width: 100%; padding: 20px; font-weight: 700; font-size: 1rem; border-radius: 15px; letter-spacing: 1px; box-shadow: 0 10px 25px rgba(58, 114, 255, 0.2);">
+                <i class="fas fa-user-shield" style="margin-right: 10px;"></i> ACTIVATE OFFICER ACCESS
+            </button>
+            
+            <div style="margin-top: 25px; text-align: center; font-size: 0.8rem; color: var(--text-dim);">
+                <i class="fas fa-info-circle"></i> Enrolling this user will grant them limited administrative privileges over the personnel registry.
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .dashboard-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        padding: 16px 20px;
+        border-radius: 15px;
+        color: white;
+        outline: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: inherit;
+    }
+    .dashboard-input:focus {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 20px rgba(58, 114, 255, 0.15);
+    }
+    .dashboard-input::placeholder {
+        color: rgba(255, 255, 255, 0.2);
+    }
+</style>

@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Sync Session";
+    Layout = "_Layout";
+}
+
+<section class="login-section" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 5%;">
+    <div class="glass-card" data-reveal style="width: 100%; max-width: 480px; padding: 60px; --t-glow: var(--t-primary-low);">
+        <div style="margin-bottom: 40px; text-align: center;">
+            <div style="width: 70px; height: 70px; background: var(--t-glass-bright); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; border: 1px solid var(--t-glass-border); color: var(--t-primary); font-size: 2rem; box-shadow: 0 15px 30px var(--t-primary-low);">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <h2 style="margin-bottom: 15px; font-weight: 800; font-size: 2rem; color: white;">Access <span class="text-gradient">TITAN</span></h2>
+            <p style="color: var(--t-text-muted); font-size: 1rem;">Authenticate with your security credentials.</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div style="background: hsla(0, 100%, 67%, 0.1); border: 1px solid hsla(0, 100%, 67%, 0.3); color: var(--t-error); padding: 15px; border-radius: 16px; margin-bottom: 30px; font-size: 0.95rem; display: flex; align-items: center; gap: 12px; font-weight: 600;">
+                <i class="fas fa-triangle-exclamation"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 12px; color: var(--t-text-dim); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Security Vector (Username)</label>
+                <div style="position: relative;">
+                    <i class="fas fa-id-card-clip" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--t-primary); font-size: 1.1rem;"></i>
+                    <input type="text" name="username" required placeholder="Personnel ID" class="dashboard-input" style="padding-left: 55px;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 40px;">
+                <label style="display: block; margin-bottom: 12px; color: var(--t-text-dim); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Access Key (Password)</label>
+                <div style="position: relative;">
+                    <i class="fas fa-vault" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--t-primary); font-size: 1.1rem;"></i>
+                    <input type="password" name="password" required placeholder="••••••••••••" class="dashboard-input" style="padding-left: 55px;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary-modern" style="width: 100%; padding: 18px; font-size: 1.1rem; justify-content: center; letter-spacing: 1px; font-weight: 800;">
+                Login  <i class="fas fa-arrow-right" style="margin-left: 15px;"></i>
+            </button>
+        </form>
+
+        <div style="margin-top: 40px; border-top: 1px solid var(--t-glass-border); padding-top: 30px; text-align: center;">
+            <p style="color: var(--t-text-muted); font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fas fa-user-shield" style="color: var(--t-primary);"></i> HR - Username : hr / Password : hr123 and Admin : admin / Password : admin123
+            </p>
+        </div>
+    </div>
+</section>

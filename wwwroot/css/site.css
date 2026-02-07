@@ -1,0 +1,296 @@
+:root {
+  /* Titan Core Palette - Advanced HSL Space */
+  --t-primary: hsl(225, 100%, 65%);
+  --t-primary-low: hsla(225, 100%, 65%, 0.1);
+  --t-primary-mid: hsla(225, 100%, 65%, 0.3);
+  --t-primary-high: hsla(225, 100%, 65%, 0.6);
+
+  --t-secondary: hsl(270, 100%, 65%);
+  --t-secondary-low: hsla(270, 100%, 65%, 0.1);
+  --t-secondary-mid: hsla(270, 100%, 65%, 0.3);
+
+  --t-accent: hsl(170, 100%, 50%);
+  --t-accent-glow: hsla(170, 100%, 50%, 0.4);
+
+  /* Titan Semantic Tones */
+  --t-success: #4cd137;
+  --t-warning: #fbc531;
+  --t-error: #ff4757;
+  --t-info: #00a8ff;
+
+  /* Titan Depth & Luster */
+  --t-bg: #06080c;
+  --t-bg-deep: #030406;
+  --t-glass: hsla(0, 0%, 100%, 0.02);
+  --t-glass-border: hsla(0, 0%, 100%, 0.06);
+  --t-glass-bright: hsla(0, 0%, 100%, 0.08);
+  --t-glass-blur: blur(30px);
+
+  /* Titan Typography */
+  --t-font: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --t-text-main: #ffffff;
+  --t-text-dim: #94a3b8;
+  --t-text-muted: #64748b;
+
+  /* Titan Layout & Grids */
+  --t-container: 1440px;
+  --t-gutter: clamp(1rem, 2.5vw, 2.5rem);
+  --t-radius: 20px;
+  --t-radius-lg: 32px;
+  --t-radius-pill: 100px;
+
+  /* Titan Motion */
+  --t-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-transition: all 0.4s var(--t-ease-out);
+}
+
+/* Base Titan Shell */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--t-font);
+  background: var(--t-bg);
+  background-image:
+    radial-gradient(circle at 0% 0%, hsla(225, 100%, 20%, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, hsla(270, 100%, 20%, 0.15) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: var(--t-text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* --- Titan Layout Utilities --- */
+
+.container-premium {
+  max-width: var(--t-container);
+  margin: 0 auto;
+  padding: 0 var(--t-gutter);
+}
+
+.section-padding {
+  padding: clamp(4rem, 8vw, 8rem) 0;
+}
+
+/* Fluid Titan Grid */
+.responsive-grid {
+  display: grid;
+  gap: var(--t-gutter);
+}
+
+.grid-cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1024px) {
+
+  .grid-cols-4,
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .grid-cols-4,
+  .grid-cols-3,
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-padding {
+    padding: 4rem 0;
+  }
+}
+
+/* --- Titan Componentry --- */
+
+/* Glass Transformation 2.0 */
+.glass-card {
+  background: var(--t-glass);
+  backdrop-filter: var(--t-glass-blur);
+  -webkit-backdrop-filter: var(--t-glass-blur);
+  border: 1px solid var(--t-glass-border);
+  border-radius: var(--t-radius);
+  padding: clamp(1.5rem, 3vw, 3rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card-hover {
+  transition: var(--t-transition);
+}
+
+.glass-card-hover:hover {
+  background: var(--t-glass-bright);
+  border-color: hsla(0, 0%, 100%, 0.15);
+  transform: translateY(-8px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Titan Buttons */
+.btn-modern {
+  padding: 14px 32px;
+  border-radius: var(--t-radius-pill);
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--t-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.btn-primary-modern {
+  background: linear-gradient(135deg, var(--t-primary), var(--t-secondary));
+  color: white;
+  box-shadow: 0 10px 30px var(--t-primary-mid);
+}
+
+.btn-primary-modern:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 40px var(--t-primary-high);
+}
+
+.btn-glass {
+  background: var(--t-glass);
+  backdrop-filter: var(--t-glass-blur);
+  border: 1px solid var(--t-glass-border);
+  color: var(--t-text-main);
+}
+
+.btn-glass:hover {
+  background: var(--t-glass-bright);
+  border-color: hsla(0, 0%, 100%, 0.2);
+}
+
+/* Titan Inputs */
+.dashboard-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--t-glass-border);
+  padding: 16px 20px;
+  border-radius: 14px;
+  color: white;
+  outline: none;
+  transition: var(--t-transition);
+  font-family: inherit;
+}
+
+.dashboard-input:focus {
+  border-color: var(--t-primary);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 25px var(--t-primary-low);
+}
+
+/* --- Advanced Titan Motion --- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s var(--t-ease-out);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s infinite;
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--t-primary), var(--t-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Glass Pill Indicator */
+.glass-pill {
+  background: hsla(225, 100%, 65%, 0.08);
+  backdrop-filter: var(--t-glass-blur);
+  border: 1px solid hsla(225, 100%, 65%, 0.15);
+  padding: 6px 16px;
+  border-radius: var(--t-radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--t-primary);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* --- Titan Data Visualization Overrides --- */
+
+.titan-table-container {
+  overflow-x: auto;
+  background: var(--t-glass);
+  border-radius: var(--t-radius);
+  border: 1px solid var(--t-glass-border);
+}
+
+.titan-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.titan-table th {
+  padding: 20px 25px;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--t-text-dim);
+  border-bottom: 1px solid var(--t-glass-border);
+}
+
+.titan-table td {
+  padding: 18px 25px;
+  color: var(--t-text-main);
+  border-bottom: 1px solid var(--t-glass-border);
+  font-size: 0.95rem;
+}
+
+.titan-table tr:last-child td {
+  border-bottom: none;
+}
+
+.titan-table tr:hover td {
+  background: hsla(0, 0%, 100%, 0.01);
+}

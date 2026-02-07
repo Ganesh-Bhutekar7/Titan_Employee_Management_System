@@ -1,0 +1,112 @@
+@model IEnumerable<EMS.Models.Employee>
+@{
+    ViewData["Title"] = "Security Audit Center";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-premium" style="padding-top: 20px; padding-bottom: 40px;">
+    <div class="glass-card" style="padding: 40px; margin-bottom: 30px;" data-reveal>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <h2 style="margin: 0; font-weight: 700; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-shield-virus text-gradient"></i> System Integrity Audit
+                </h2>
+                <p style="color: var(--text-dim); margin-top: 10px; font-size: 0.95rem;">Real-time tracking of systemic changes and security triggers across the global infrastructure.</p>
+            </div>
+            <button class="btn-modern btn-glass">
+                <i class="fas fa-print" style="margin-right: 8px;"></i> Generate Full Audit Report
+            </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <!-- Critical Alert -->
+            <div style="padding: 15px 20px; background: rgba(255, 71, 71, 0.08); border: 1px solid rgba(255, 71, 71, 0.2); border-radius: 12px; display: flex; align-items: center; gap: 15px; color: #ff4747;" data-reveal>
+                <div class="animate-pulse-soft">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 1.2rem;"></i>
+                </div>
+                <div style="flex-grow: 1;">
+                    <span style="font-size: 0.9rem; font-weight: 600;">ALERT: Unauthorized access attempt suppressed from segment [ADMIN_CORE]</span>
+                    <div style="font-size: 0.75rem; opacity: 0.8;">Origin: 192.168.1.104 | Proxy-Detected</div>
+                </div>
+                <span class="glass-pill" style="color: #ff4747; border-color: rgba(255, 71, 71, 0.2); background: rgba(255, 71, 71, 0.05);">BLOCK_SUCCESS</span>
+            </div>
+
+            @foreach (var emp in Model)
+            {
+                <div style="padding: 18px 25px; background: rgba(255,255,255,0.01); border-radius: 15px; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; transition: 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='rgba(255,255,255,0.01)'" data-reveal>
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <div style="font-family: 'Courier New', Courier, monospace; color: var(--secondary); font-weight: 700; font-size: 0.85rem; background: rgba(168, 85, 247, 0.1); padding: 4px 10px; border-radius: 6px;">
+                            @emp.JoiningDate.ToString("HH:mm:ss")
+                        </div>
+                        <div style="font-size: 0.95rem;">
+                            <span style="color: var(--text-dim);">Personnel Event:</span> 
+                            <strong style="color: var(--text-main);">@emp.FullName</strong> 
+                            <span style="color: var(--text-dim);">indexed as</span> 
+                            <span style="color: var(--primary); font-weight: 500;">@emp.Position</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <span style="background: rgba(76, 209, 55, 0.1); color: #4cd137; padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; border: 1px solid rgba(76, 209, 55, 0.2); text-transform: uppercase; letter-spacing: 0.5px;">DB_COMMIT_OK</span>
+                        <small style="color: var(--text-dim); font-size: 0.8rem;">@emp.JoiningDate.ToString("MMM dd")</small>
+                    </div>
+                </div>
+            }
+
+            <!-- Static Handshake Example -->
+            <div style="padding: 18px 25px; background: rgba(255,255,255,0.01); border-radius: 15px; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; transition: 0.3s;" data-reveal>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <div style="font-family: 'Courier New', Courier, monospace; color: var(--secondary); font-weight: 700; font-size: 0.85rem; background: rgba(168, 85, 247, 0.1); padding: 4px 10px; border-radius: 6px;">08:15:22</div>
+                    <div style="font-size: 0.95rem;">
+                        <span style="color: var(--text-dim);">Handshake:</span> 
+                        <span style="color: var(--text-main);">Secure socket tunnel established for session @Guid.NewGuid().ToString().Substring(0,8)</span>
+                    </div>
+                </div>
+                <span style="background: rgba(0, 210, 211, 0.1); color: #00d2d3; padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; border: 1px solid rgba(0, 210, 211, 0.2); text-transform: uppercase;">TLS_READY</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="responsive-grid grid-cols-2" data-reveal>
+        <div class="glass-card" style="padding: 30px;">
+            <h4 style="margin: 0 0 20px 0; font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-microchip text-gradient" style="font-size: 1.2rem;"></i> System Resources
+            </h4>
+            <div style="margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                    <span style="color: var(--text-dim);">Database Latency</span>
+                    <span style="color: var(--secondary); font-weight: 600;">12ms (Optimal)</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; border: 1px solid var(--glass-border);">
+                    <div style="width: 15%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary));"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                    <span style="color: var(--text-dim);">Storage Node Health</span>
+                    <span style="color: #4cd137; font-weight: 600;">94.2%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; border: 1px solid var(--glass-border);">
+                    <div style="width: 94%; height: 100%; background: linear-gradient(90deg, #4cd137, #2ecc71);"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 30px;">
+            <h4 style="margin: 0 0 20px 0; font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-fingerprint text-gradient" style="font-size: 1.2rem;"></i> Active Observers
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                @for (int i=1; i<=3; i++) {
+                    <div style="display: flex; align-items: center; gap: 15px; font-size: 0.9rem; padding: 10px; background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid var(--glass-border);">
+                        <div class="animate-pulse-soft" style="width: 10px; height: 10px; background: #4cd137; border-radius: 50%; box-shadow: 0 0 10px rgba(76, 209, 55, 0.4);"></div>
+                        <div style="flex-grow: 1;">
+                            <span style="color: var(--text-dim);">Node Proxy: </span>
+                            <span style="color: var(--text-main); font-family: 'Courier New', Courier, monospace;">127.0.0.1_PRX_@i</span>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--text-dim);">Encrypted</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

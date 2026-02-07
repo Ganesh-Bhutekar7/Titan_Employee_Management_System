@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Sector Pulse";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-premium">
+    <div class="responsive-grid grid-cols-3" style="margin-bottom: 40px;">
+        <div class="glass-card" data-reveal style="--t-glow: var(--t-primary-low);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="width: 50px; height: 50px; background: var(--t-glass-bright); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--t-primary); border: 1px solid var(--t-glass-border);">
+                    <i class="fas fa-people-group" style="font-size: 1.4rem;"></i>
+                </div>
+                <div class="glass-pill" style="color: var(--t-success); background: hsla(142, 70%, 50%, 0.1); border-color: hsla(142, 70%, 50%, 0.2);">ACTIVE</div>
+            </div>
+            <h4 style="color: var(--t-text-muted); margin: 0 0 5px 0; font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Total Workforce</h4>
+            <h2 style="margin: 0; font-size: 2.6rem; font-weight: 800; color: white;">@ViewBag.TotalEmployees</h2>
+        </div>
+
+        <div class="glass-card" data-reveal style="--t-glow: var(--t-accent-low);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="width: 50px; height: 50px; background: var(--t-glass-bright); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--t-accent); border: 1px solid var(--t-glass-border);">
+                    <i class="fas fa-credit-card" style="font-size: 1.4rem;"></i>
+                </div>
+                <div class="glass-pill" style="color: var(--t-primary); background: hsla(225, 100%, 67%, 0.1); border-color: hsla(225, 100%, 67%, 0.2);">CURRENT</div>
+            </div>
+            <h4 style="color: var(--t-text-muted); margin: 0 0 5px 0; font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Payroll Cluster</h4>
+            <h2 style="margin: 0; font-size: 2.2rem; font-weight: 800; color: white;">PROCESSED</h2>
+        </div>
+
+        <div class="glass-card" data-reveal style="--t-glow: var(--t-secondary-low);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="width: 50px; height: 50px; background: var(--t-glass-bright); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--t-secondary); border: 1px solid var(--t-glass-border);">
+                    <i class="fas fa-wave-square" style="font-size: 1.4rem;"></i>
+                </div>
+                <div class="glass-pill" style="color: var(--t-secondary); background: hsla(271, 91%, 65%, 0.1); border-color: hsla(271, 91%, 65%, 0.2);">94% LOAD</div>
+            </div>
+            <h4 style="color: var(--t-text-muted); margin: 0 0 5px 0; font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Pulse Synchronized</h4>
+            <h2 style="margin: 0; font-size: 2.6rem; font-weight: 800; color: white;">SYNCED</h2>
+        </div>
+    </div>
+
+    <div class="responsive-grid grid-cols-2" style="margin-bottom: 40px; align-items: start;">
+        <div class="glass-card" data-reveal style="padding: 35px;">
+            <h3 style="margin-top: 0; margin-bottom: 30px; font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 12px; color: white;">
+                <i class="fas fa-microchip" style="color: var(--t-primary);"></i> Department Topology
+            </h3>
+            <canvas id="deptDistributionChart" style="max-height: 350px;"></canvas>
+        </div>
+
+        <div class="glass-card" data-reveal style="padding: 35px;">
+            <h3 style="margin-top: 0; margin-bottom: 30px; font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 12px; color: white;">
+                <i class="fas fa-bolt-lightning" style="color: var(--t-secondary);"></i> Rapid Deployment
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+                <a asp-action="CreateEmployee" class="btn-primary-modern" style="justify-content: center; padding: 18px;">
+                    <i class="fas fa-user-plus"></i> INITIALIZE PERSONNEL
+                </a>
+                <a asp-action="ExportEmployees" class="btn-glass" style="justify-content: center; padding: 18px;">
+                    <i class="fas fa-database"></i> EXTRACT DATASET (CSV)
+                </a>
+                <a href="#" class="btn-glass" style="justify-content: center; padding: 18px; opacity: 0.4; cursor: not-allowed; border-style: dashed;">
+                    <i class="fas fa-gear"></i> ADVANCED OVERRIDE
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const deptChartCtx = document.getElementById('deptDistributionChart');
+    const chartData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.DeptData));
+
+    Chart.defaults.color = 'rgba(255, 255, 255, 0.5)';
+    Chart.defaults.font.family = "'Outfit', sans-serif";
+
+    new Chart(deptChartCtx, {
+        type: 'doughnut',
+        data: {
+            labels: chartData.map(d => d.Name),
+            datasets: [{
+                data: chartData.map(d => d.Count),
+                backgroundColor: [
+                    '#3a72ff',
+                    '#14b8a6',
+                    '#a855f7',
+                    '#f59e0b'
+                ],
+                borderColor: 'transparent',
+                borderWidth: 0,
+                hoverOffset: 30
+            }]
+        },
+        options: {
+            cutout: '80%',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: 'white', padding: 30, font: { size: 13, weight: '600' } }
+                }
+            }
+        }
+    });
+</script>
+}

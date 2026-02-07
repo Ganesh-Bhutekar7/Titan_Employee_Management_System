@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Pricing Plans";
+}
+
+<section class="hero section-padding" style="min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden;">
+    <div class="animate-pulse-soft" style="position: absolute; top: -10%; right: -10%; width: 500px; height: 500px; background: var(--primary); filter: blur(150px); opacity: 0.1; z-index: -1;"></div>
+    <div class="container-premium">
+        <div data-reveal>
+            <div class="glass-pill" style="margin-bottom: 20px;"><span>Flexible Plans</span></div>
+            <h1 style="font-size: clamp(2.5rem, 8vw, 3.5rem); margin-bottom: 25px;">Transparent <span class="text-gradient">Pricing</span></h1>
+            <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Choose the plan that fits your company's scale. No hidden fees, just pure value from the start.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-premium">
+        <div class="responsive-grid grid-cols-3" style="align-items: stretch;">
+            <!-- Starter Plan -->
+            <div class="glass-card glass-card-hover" style="padding: 50px; text-align: center; display: flex; flex-direction: column;" data-reveal>
+                <h4 style="margin-bottom: 20px; color: var(--text-dim);">Starter</h4>
+                <h2 style="font-size: 3rem; margin-bottom: 10px;"><span style="font-size: 1.5rem">₹</span>3,999<span style="font-size: 1rem; color: var(--text-dim);">/mo</span></h2>
+                <p style="color: var(--text-dim); margin-bottom: 35px;">Best for small teams up to 20 employees.</p>
+                <ul style="list-style: none; padding: 0; text-align: left; margin-bottom: 40px; color: var(--text-dim); flex-grow: 1;">
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> Core HR Tools</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> Basic Analytics</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> Email Support</li>
+                    <li style="margin-bottom: 12px; opacity: 0.3;"><i class="fas fa-times" style="margin-right: 15px;"></i> Custom Integration</li>
+                </ul>
+                <button class="btn-modern btn-glass" style="width: 100%;">Get Started</button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="glass-card glass-card-hover" style="padding: 50px; text-align: center; position: relative; display: flex; flex-direction: column; border-color: var(--primary); background: rgba(58, 114, 255, 0.05);" data-reveal>
+                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 5px 20px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Most Popular</div>
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Professional</h4>
+                <h2 style="font-size: 3.5rem; margin-bottom: 10px; font-weight: 700;"><span style="font-size: 1.8rem">₹</span>14,999<span style="font-size: 1rem; color: var(--text-dim);">/mo</span></h2>
+                <p style="color: var(--text-dim); margin-bottom: 35px;">Perfect for growing enterprises.</p>
+                <ul style="list-style: none; padding: 0; text-align: left; margin-bottom: 40px; flex-grow: 1;">
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> Unlimited Employees</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> Advanced AI Analytics</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> 24/7 Priority Support</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--primary); margin-right: 15px;"></i> Custom API Access</li>
+                </ul>
+                <button class="btn-modern btn-primary-modern" style="width: 100%;">Upgrade to Pro</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="glass-card glass-card-hover" style="padding: 50px; text-align: center; display: flex; flex-direction: column;" data-reveal>
+                <h4 style="margin-bottom: 20px; color: var(--secondary);">Enterprise</h4>
+                <h2 style="font-size: 3rem; margin-bottom: 10px;">Custom</h2>
+                <p style="color: var(--text-dim); margin-bottom: 35px;">For large scale global organizations.</p>
+                <ul style="list-style: none; padding: 0; text-align: left; margin-bottom: 40px; color: var(--text-dim); flex-grow: 1;">
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--secondary); margin-right: 15px;"></i> Bespoke Solutions</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--secondary); margin-right: 15px;"></i> Dedicated Acct Manager</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--secondary); margin-right: 15px;"></i> On-premise Options</li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-check" style="color: var(--secondary); margin-right: 15px;"></i> White-labeling</li>
+                </ul>
+                <button class="btn-modern btn-glass" style="width: 100%;">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-premium">
+        <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 60px; text-align: center;" data-reveal>Comparision <span class="text-gradient">Table</span></h2>
+        <div style="overflow-x: auto; padding: 5px;" data-reveal>
+            <table style="width: 100%; min-width: 800px; border-collapse: collapse; background: var(--glass); border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border);">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.03);">
+                        <th style="padding: 25px; text-align: left;">Features</th>
+                        <th style="padding: 25px;">Starter</th>
+                        <th style="padding: 25px; color: var(--primary);">Pro</th>
+                        <th style="padding: 25px;">Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody style="color: var(--text-dim);">
+                    <tr style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 20px; text-align: left;">Employee Limit</td>
+                        <td style="padding: 20px;">20</td>
+                        <td style="padding: 20px; color: var(--text-main);">Unlimited</td>
+                        <td style="padding: 20px;">Unlimited</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 20px; text-align: left;">Analytics</td>
+                        <td style="padding: 20px;">Basic</td>
+                        <td style="padding: 20px; color: var(--text-main);">Advanced</td>
+                        <td style="padding: 20px;">Predictive AI</td>
+                    </tr>
+                     <tr style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 20px; text-align: left;">Support</td>
+                        <td style="padding: 20px;">Email</td>
+                        <td style="padding: 20px; color: var(--text-main);">24/7 Priority</td>
+                        <td style="padding: 20px;">Dedicated Mgr</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 20px; text-align: left;">Custom Integration</td>
+                        <td style="padding: 20px;"><i class="fas fa-times" style="color: #ef4444;"></i></td>
+                        <td style="padding: 20px;"><i class="fas fa-check" style="color: var(--accent);"></i></td>
+                        <td style="padding: 20px;"><i class="fas fa-check" style="color: var(--accent);"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

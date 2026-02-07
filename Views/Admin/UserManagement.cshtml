@@ -1,0 +1,121 @@
+@model IEnumerable<EMS.Models.AppUser>
+@{
+    ViewData["Title"] = "Personnel Matrix";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-premium">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 45px; flex-wrap: wrap; gap: 30px;" data-reveal>
+        <div>
+            <h1 style="margin: 0; font-size: 2.6rem; font-weight: 800; color: white;">Personnel <span class="text-gradient">Matrix</span></h1>
+            <p style="color: var(--t-text-muted); margin-top: 8px; font-size: 1.1rem;">Manage administrative nodes and HR security clearing.</p>
+        </div>
+        <a asp-action="CreateHR" class="btn-primary-modern" style="padding: 15px 30px; font-weight: 800;">
+            <i class="fas fa-plus-circle"></i> INITIALIZE HR NODE
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="glass-card" style="background: hsla(142, 70%, 50%, 0.1); border-color: hsla(142, 70%, 50%, 0.3); color: var(--t-success); padding: 18px 30px; border-radius: 16px; margin-bottom: 40px; display: flex; align-items: center; gap: 15px; font-weight: 600;" data-reveal>
+            <i class="fas fa-circle-check" style="font-size: 1.2rem;"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="glass-card" style="padding: 0; overflow: hidden;" data-reveal>
+        <div style="padding: 30px 35px; border-bottom: 1px solid var(--t-glass-border); display: flex; justify-content: space-between; align-items: center; background: var(--t-glass-bright);">
+            <h3 style="margin: 0; font-size: 1.3rem; font-weight: 800; color: white;">Authorized Identitites</h3>
+            <div class="glass-pill" style="padding: 8px 18px; font-size: 0.75rem; color: var(--t-primary); border-color: var(--t-primary-low);">
+                <i class="fas fa-shield-halved"></i> PROTOCOL: TITAN-CORE
+            </div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="titan-table">
+                <thead>
+                    <tr>
+                        <th>PERSONNEL</th>
+                        <th>VECTOR ID</th>
+                        <th>ACCESS CLEARANCE</th>
+                        <th>CONNECTIVITY</th>
+                        <th style="text-align: center;">MANAGEMENT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <div style="width: 45px; height: 45px; background: var(--t-glass-bright); border: 1px solid var(--t-glass-border); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--t-primary); font-size: 1.2rem;">
+                                        <i class="fas fa-user-gear"></i>
+                                    </div>
+                                    <div style="font-weight: 700; color: white; font-size: 1.05rem;">@user.FullName</div>
+                                </div>
+                            </td>
+                            <td style="font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.9rem; color: var(--t-text-dim);">@@@user.Username.ToUpper()</td>
+                            <td>
+                                @if (user.Role == "Admin")
+                                {
+                                    <span class="glass-pill" style="background: hsla(271, 91%, 65%, 0.1); color: var(--t-secondary); border-color: hsla(271, 91%, 65%, 0.2); font-size: 0.75rem;">
+                                        <i class="fas fa-crown"></i> @user.Role
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="glass-pill" style="background: hsla(225, 100%, 67%, 0.1); color: var(--t-primary); border-color: hsla(225, 100%, 67%, 0.2); font-size: 0.75rem;">
+                                        <i class="fas fa-id-card-clip"></i> @user.Role
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <span style="color: var(--t-success); font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                                    <span class="animate-pulse-soft" style="width: 10px; height: 10px; background: var(--t-success); border-radius: 50%; box-shadow: 0 0 10px var(--t-success);"></span>
+                                    ONLINE
+                                </span>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 12px; justify-content: center;">
+                                    @if (user.Role != "Admin")
+                                    {
+                                        <a asp-action="EditUser" asp-route-id="@user.Id" class="action-btn-titan" title="Modify Node">
+                                            <i class="fas fa-user-pen"></i>
+                                        </a>
+                                        <form asp-action="DeleteUser" asp-route-id="@user.Id" method="post" style="display:inline;">
+                                            <button type="submit" class="action-btn-titan btn-danger" title="Revoke Node" onclick="return confirm('WARNING: Are you sure you want to revoke this user\'s access?')">
+                                                <i class="fas fa-user-xmark"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    else { 
+                                        <div class="action-btn-titan" style="opacity: 0.3; cursor: not-allowed; border-style: dashed;" title="Core Administrative Node (Protected)">
+                                            <i class="fas fa-lock"></i>
+                                        </div> 
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .action-btn-titan {
+        width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+        border-radius: 12px; background: var(--t-glass-bright); border: 1px solid var(--t-glass-border); 
+        color: white; cursor: pointer; transition: var(--t-transition); text-decoration: none;
+    }
+    .action-btn-titan:hover { 
+        background: var(--t-primary); 
+        border-color: var(--t-primary);
+        transform: translateY(-4px); 
+        box-shadow: 0 12px 24px var(--t-primary-low);
+    }
+    .action-btn-titan.btn-danger:hover {
+        background: var(--t-error);
+        border-color: var(--t-error);
+        box-shadow: 0 12px 24px hsla(0, 100%, 67%, 0.3);
+    }
+</style>

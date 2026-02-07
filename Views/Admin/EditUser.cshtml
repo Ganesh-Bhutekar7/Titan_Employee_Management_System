@@ -1,0 +1,43 @@
+@model EMS.Models.AppUser
+@{
+    ViewData["Title"] = "Update Account";
+    Layout = "_DashboardLayout";
+}
+
+<div style="max-width: 650px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+        <div>
+            <h1 style="margin: 0; font-size: 2.2rem;">Edit <span style="color: var(--secondary);">User</span></h1>
+            <p style="color: var(--text-dim); margin-top: 5px;">Manage privileges for @Model.Username</p>
+        </div>
+        <a asp-action="UserManagement" class="btn-modern btn-glass">
+            <i class="fas fa-times"></i> Cancel
+        </a>
+    </div>
+
+    <form asp-action="EditUser" method="post" style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: 24px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Role" />
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Full Name</label>
+            <input asp-for="FullName" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: 12px; color: white;" required>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Username</label>
+            <input asp-for="Username" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: 12px; color: white;" required>
+        </div>
+
+        <div style="margin-bottom: 35px;">
+            <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Password</label>
+            <input asp-for="Password" type="password" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: 12px; color: white;" required>
+            <small style="color: var(--primary); display:block; margin-top: 5px;"><i class="fas fa-info-circle"></i> Password shown for system simplicity.</small>
+        </div>
+
+        <button type="submit" class="btn-modern btn-primary-modern" style="width: 100%; padding: 18px; background: var(--secondary); border-color: var(--secondary); font-weight: 700;">
+            <i class="fas fa-check-circle"></i> Apply Changes
+        </button>
+    </form>
+</div>

@@ -1,0 +1,71 @@
+@model IEnumerable<EMS.Models.Employee>
+@{
+    ViewData["Title"] = "Global Enterprise Metrics";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-premium" style="padding-top: 20px; padding-bottom: 40px;">
+    <div class="responsive-grid grid-cols-2" style="margin-bottom: 30px;" data-reveal>
+        <div class="glass-card" style="padding: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                <h4 style="color: var(--text-dim); margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Average Financial Payload</h4>
+                <div class="glass-pill" style="color: #4cd137; border-color: rgba(76, 209, 55, 0.2); background: rgba(76, 209, 55, 0.05);">
+                    <i class="fas fa-arrow-up"></i> 2.4%
+                </div>
+            </div>
+            <h2 style="margin: 0; font-size: 2.8rem; font-weight: 800; color: #4cd137;">
+                <span style="font-size: 1.2rem; font-weight: 400; vertical-align: top; margin-right: 5px;">₹</span>@ViewBag.AvgSalary.ToString("N0")
+            </h2>
+            <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 15px;">Calculated mean compensation across @Model.Count() actively managed workforce records.</p>
+        </div>
+
+        <div class="glass-card" style="padding: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                <h4 style="color: var(--text-dim); margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Personnel Retention Index</h4>
+                <div class="glass-pill">
+                    <i class="fas fa-certificate"></i> Premium
+                </div>
+            </div>
+            <h2 style="margin: 0; font-size: 2.8rem; font-weight: 800; color: var(--secondary);">98.2<span style="font-size: 1.2rem; font-weight: 400; margin-left: 5px;">%</span></h2>
+            <div style="margin-top: 20px; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; border: 1px solid var(--glass-border); overflow: hidden;">
+                <div style="width: 98.2%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); box-shadow: 0 0 15px var(--secondary);"></div>
+            </div>
+            <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 15px;">System health check confirms extremely high stability in organizational structural units.</p>
+        </div>
+    </div>
+
+    <div class="glass-card" style="padding: 40px; margin-bottom: 30px;" data-reveal>
+        <h3 style="margin-top: 0; margin-bottom: 35px; display: flex; align-items: center; gap: 15px; font-weight: 700;">
+            <i class="fas fa-vault text-gradient"></i> Unit ROI & Structural Analysis
+        </h3>
+        <div class="responsive-grid grid-cols-3">
+            @foreach (var dept in Model.GroupBy(e => e.Department))
+            {
+                <div class="glass-card" style="background: rgba(255,255,255,0.01); padding: 25px; transition: 0.4s; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='var(--secondary)';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--glass-border)';" data-reveal>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px; align-items: center;">
+                        <span style="font-weight: 700; color: var(--text-main); font-size: 1.1rem;">@dept.Key</span>
+                        <span class="glass-pill" style="font-size: 0.7rem; padding: 4px 10px;">@dept.Count() Active</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                            <span style="color: var(--text-dim);">Cumulative Sal.</span>
+                            <span style="color: #4cd137; font-weight: 700;">₹@dept.Sum(e => e.Salary).ToString("N0")</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                            <span style="color: var(--text-dim);">Performance Index</span>
+                            <span style="color: var(--primary); font-weight: 600;">OPTIMAL</span>
+                        </div>
+                        <div style="margin-top: 10px; height: 3px; background: rgba(58, 114, 255, 0.1); border-radius: 10px;">
+                            <div style="width: 85%; height: 100%; background: var(--primary);"></div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--text-dim); font-size: 0.8rem; padding: 20px;" data-reveal>
+        <i class="fas fa-info-circle animate-pulse-soft"></i> 
+        <span>Intelligence Node: Data synced with global personnel cluster as of @DateTime.Now.ToString("HH:mm:ss")</span>
+    </div>
+</div>

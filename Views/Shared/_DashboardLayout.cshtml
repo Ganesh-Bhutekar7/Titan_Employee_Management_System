@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Titan Enterprise</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --sidebar-width: 290px;
+            --sidebar-collapsed: 85px;
+        }
+
+        body {
+            background-color: var(--t-bg);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Titan Sidebar 2.0 */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: hsla(225, 25%, 5%, 0.85);
+            backdrop-filter: var(--t-glass-blur);
+            -webkit-backdrop-filter: var(--t-glass-blur);
+            border-right: 1px solid var(--t-glass-border);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            margin-bottom: 60px;
+            padding-left: 15px;
+        }
+
+        .nav-link-dash {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 22px;
+            text-decoration: none;
+            color: var(--t-text-dim);
+            border-radius: 16px;
+            transition: var(--t-transition);
+            font-weight: 500;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+
+        .nav-link-dash:hover {
+            color: white;
+            background: var(--t-glass-bright);
+            border-color: hsla(0, 0%, 100%, 0.1);
+            transform: translateX(8px);
+        }
+
+        .nav-link-dash.active {
+            background: linear-gradient(135deg, var(--t-primary), var(--t-secondary));
+            color: white;
+            box-shadow: 0 15px 30px var(--t-primary-mid);
+            border: none;
+        }
+
+        .nav-link-dash i {
+            width: 24px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        /* Content Architecture */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            background: hsla(225, 25%, 3%, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--t-glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 22px;
+            background: var(--t-glass);
+            border: 1px solid var(--t-glass-border);
+            border-radius: var(--t-radius-pill);
+            transition: var(--t-transition);
+            cursor: pointer;
+        }
+
+        .user-profile:hover {
+            background: var(--t-glass-bright);
+            border-color: var(--t-primary);
+            box-shadow: 0 0 20px var(--t-primary-low);
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--t-primary), var(--t-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            font-size: 1.1rem;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.5s;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @@media (max-width: 992px) {
+            .sidebar { transform: translateX(-100%); box-shadow: 30px 0 60px rgba(0,0,0,0.8); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0 !important; }
+            .user-profile span, .user-profile small { display: none; }
+            .user-profile { padding: 6px; }
+        }
+
+        .mobile-toggle-dash {
+            display: none;
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 65px;
+            height: 65px;
+            background: var(--t-primary);
+            border-radius: 20px;
+            color: white;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px var(--t-primary-mid);
+            z-index: 2000;
+            border: 1px solid hsla(0,0%,100%,0.2);
+            cursor: pointer;
+            transition: var(--t-transition);
+        }
+
+        .mobile-toggle-dash:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 25px 50px var(--t-primary-high);
+        }
+
+        @@media (max-width: 992px) { .mobile-toggle-dash { display: flex; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <aside class="sidebar" id="dashboardSidebar">
+            <div class="logo-area">
+                <a asp-controller="Home" asp-action="Index" style="display: flex; align-items: center; gap: 15px; text-decoration: none;">
+                    <span style="font-weight: 800; font-size: 1.6rem; color: white; letter-spacing: -1px;">TITAN <span class="text-gradient">PRO</span></span>
+                </a>
+            </div>
+            
+            <ul style="list-style: none; padding: 0; margin: 0; flex-grow: 1;">
+                <li style="margin-bottom: 5px;">
+                    <a href="@(User.IsInRole("Admin") ? "/Admin/Dashboard" : "/HR/Dashboard")" class="nav-link-dash active">
+                        <i class="fas fa-microchip"></i> <span>Executive Hub</span>
+                    </a>
+                </li>
+                
+                @if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <a asp-controller="Admin" asp-action="UserManagement" class="nav-link-dash">
+                            <i class="fas fa-shield-halved"></i> <span>Security Cluster</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="EmployeeManagement" class="nav-link-dash">
+                            <i class="fas fa-people-group"></i> <span>Global Workforce</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="SystemAudit" class="nav-link-dash">
+                            <i class="fas fa-fingerprint"></i> <span>Audit Matrix</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="GrowthMetrics" class="nav-link-dash">
+                            <i class="fas fa-chart-line"></i> <span>Intelligence</span>
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        <a asp-controller="HR" asp-action="EmployeeManagement" class="nav-link-dash">
+                            <i class="fas fa-user-gear"></i> <span>Sector Control</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="HR" asp-action="Attendance" class="nav-link-dash">
+                            <i class="fas fa-wave-square"></i> <span>Pulse Link</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="HR" asp-action="Payroll" class="nav-link-dash">
+                            <i class="fas fa-credit-card"></i> <span>Compensation</span>
+                        </a>
+                    </li>
+                }
+
+                <li style="margin: 30px 0 15px 22px; font-size: 0.75rem; text-transform: uppercase; color: var(--t-text-muted); letter-spacing: 3px; font-weight: 800;">Navigation</li>
+
+                <li>
+                    <a asp-controller="Home" asp-action="Index" class="nav-link-dash">
+                        <i class="fas fa-satellite"></i> <span>Live Portal</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div style="padding-top: 30px; border-top: 1px solid var(--t-glass-border);">
+                <a asp-controller="Auth" asp-action="Logout" class="nav-link-dash" style="color: var(--t-error); background: hsla(0, 100%, 67%, 0.05); border-color: hsla(0, 100%, 67%, 0.1);">
+                    <i class="fas fa-power-off"></i> <span>Logout Session</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-info">
+                    <h2 id="current-page-title" style="margin:0; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; color: white;">@ViewData["Title"]</h2>
+                </div>
+                <div class="top-actions">
+                    <div class="user-profile">
+                        <div class="avatar">@User.Claims.FirstOrDefault(c => c.Type == "FullName")?.Value.Substring(0, 1)</div>
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 0.95rem; font-weight: 700; color: white;">@User.Claims.FirstOrDefault(c => c.Type == "FullName")?.Value</span>
+                            <small style="color: var(--t-primary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div style="flex-grow: 1; padding: 40px var(--t-gutter);">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <button class="mobile-toggle-dash" id="mobile-dash-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-command"></i>
+    </button>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('dashboardSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const icon = document.querySelector('#mobile-dash-toggle i');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('active')) {
+                icon.classList.replace('fa-command', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-command');
+            }
+        }
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+            
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.nav-link-dash').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && (currentPath === href || (href !== '/' && currentPath.startsWith(href)))) {
+                    document.querySelectorAll('.nav-link-dash').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

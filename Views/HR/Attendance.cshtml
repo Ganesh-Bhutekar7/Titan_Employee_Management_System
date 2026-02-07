@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Attendance Tracking";
+    Layout = "_DashboardLayout";
+}
+
+<div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: 24px; text-align: center;">
+    <div style="width: 80px; height: 80px; background: rgba(58, 114, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); margin: 0 auto 25px auto; font-size: 2rem;">
+        <i class="fas fa-calendar-alt"></i>
+    </div>
+    <h2 style="margin-bottom: 15px;">Smart <span style="color: var(--primary);">Attendance</span> Monitoring</h2>
+    <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto 35px auto;">This module provides real-time tracking of employee check-ins, leaves, and shift management with automated biometric sync.</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto;">
+        <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 15px; border: 1px solid var(--border);">
+            <h4 style="margin: 0; color: #4cd137;">95.4%</h4>
+            <small style="color: var(--text-dim);">Avg. Attendance Rate</small>
+        </div>
+        <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 15px; border: 1px solid var(--border);">
+            <h4 style="margin: 0; color: var(--primary);">12</h4>
+            <small style="color: var(--text-dim);">On Leave Today</small>
+        </div>
+        <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 15px; border: 1px solid var(--border);">
+            <h4 style="margin: 0; color: #ff9f40;">8</h4>
+            <small style="color: var(--text-dim);">Late Check-ins</small>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,93 @@
+@model IEnumerable<EMS.Models.Employee>
+@{
+    ViewData["Title"] = "Employee Management";
+    Layout = "_DashboardLayout";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+    <div>
+        <h1 style="margin: 0; font-size: 2.2rem;">Manage <span style="color: var(--primary);">Workforce</span></h1>
+        <p style="color: var(--text-dim); margin-top: 5px;">Maintain records and operational status of all team members.</p>
+    </div>
+    <a asp-action="CreateEmployee" class="btn-modern btn-primary-modern">
+        <i class="fas fa-plus"></i> Add New Record
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div style="background: rgba(76, 209, 55, 0.1); border: 1px solid rgba(76, 209, 55, 0.3); color: #4cd137; padding: 15px; border-radius: 12px; margin-bottom: 30px; animation: slideIn 0.4s ease;">
+        <i class="fas fa-check-circle" style="margin-right: 10px;"></i> @TempData["Success"]
+    </div>
+}
+
+<div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;">
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead style="background: rgba(255, 255, 255, 0.02);">
+                <tr>
+                    <th style="padding: 20px 25px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Employee</th>
+                    <th style="padding: 20px 25px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Department</th>
+                    <th style="padding: 20px 25px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Position</th>
+                    <th style="padding: 20px 25px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Salary</th>
+                    <th style="padding: 20px 25px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Join Date</th>
+                    <th style="padding: 20px 25px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var emp in Model)
+                {
+                    <tr style="border-bottom: 1px solid var(--border); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.01)'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 18px 25px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem;">
+                                    @emp.FullName.Substring(0, 1)
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">@emp.FullName</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">@emp.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 18px 25px;">
+                            <span style="background: rgba(58, 114, 255, 0.1); color: var(--primary); padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;">@emp.Department</span>
+                        </td>
+                        <td style="padding: 18px 25px; font-size: 0.9rem;">@emp.Position</td>
+                        <td style="padding: 18px 25px; font-weight: 700; color: #4cd137;">₹@emp.Salary.ToString("N0")</td>
+                        <td style="padding: 18px 25px; font-size: 0.85rem; color: var(--text-dim);">@emp.JoiningDate.ToString("MMM dd, yyyy")</td>
+                        <td style="padding: 18px 25px;">
+                            <div style="display: flex; gap: 12px;">
+                                <a asp-action="EditEmployee" asp-route-id="@emp.Id" class="action-btn-dash" style="color: #34ace0" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form asp-action="DeleteEmployee" asp-route-id="@emp.Id" method="post" style="display:inline;">
+                                    <button type="submit" class="action-btn-dash" style="color: #ff4747; background: none; border: none; cursor: pointer; padding: 0;" title="Delete" onclick="return confirm('Archive this record?')">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .action-btn-dash {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+    .action-btn-dash:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+</style>

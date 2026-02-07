@@ -1,0 +1,78 @@
+@model EMS.Models.Employee
+@{
+    ViewData["Title"] = "Modify Employee";
+    Layout = "_DashboardLayout";
+}
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+        <div>
+            <h1 style="margin: 0; font-size: 2.2rem;">Edit <span style="color: var(--primary);">Employee</span></h1>
+            <p style="color: var(--text-dim); margin-top: 5px;">Update records for @Model.FullName</p>
+        </div>
+        <a asp-action="EmployeeManagement" class="btn-modern btn-glass">
+            <i class="fas fa-times"></i> Cancel
+        </a>
+    </div>
+
+    <form asp-action="EditEmployee" method="post" style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: 24px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            
+            <div style="grid-column: span 2;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Full Name</label>
+                <input asp-for="FullName" class="dashboard-input" required>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Email Address</label>
+                <input asp-for="Email" type="email" class="dashboard-input" required>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Position</label>
+                <input asp-for="Position" class="dashboard-input" required>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Department</label>
+                <select asp-for="Department" class="dashboard-input" required>
+                    <option value="IT">IT & Tech</option>
+                    <option value="HR">Human Resources</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Operations">Operations</option>
+                </select>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Salary (₹)</label>
+                <input asp-for="Salary" type="number" class="dashboard-input" required>
+            </div>
+
+            <div style="grid-column: span 2; margin-top: 25px;">
+                <button type="submit" class="btn-modern btn-primary-modern" style="width: 100%; padding: 18px; font-weight: 700;">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .dashboard-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        padding: 14px 18px;
+        border-radius: 12px;
+        color: white;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    .dashboard-input:focus {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.08);
+    }
+    option { background: #0a0c14; color: white; }
+</style>

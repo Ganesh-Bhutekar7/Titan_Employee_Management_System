@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "Login to EMS PRO";
+    Layout = null; // No layout for fresh login design
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - EMS PRO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+        @@keyframes move {
+            from { transform: translate(-20%, -20%); }
+            to { transform: translate(20%, 20%); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-blob"></div>
+    
+    <div style="background: var(--glass); border: 1px solid var(--glass-border); padding: 50px; border-radius: 30px; backdrop-filter: blur(30px); width: 100%; max-width: 450px; text-align: center; box-shadow: 0 50px 100px rgba(0,0,0,0.5);">
+        <a asp-controller="Home" asp-action="Index" style="text-decoration: none; display: inline-block; margin-bottom: 40px;">
+            <h2 style="color: white; font-weight: 700;">EMS <span style="color: var(--primary);">PRO</span></h2>
+        </a>
+        
+        <h3 style="margin-bottom: 10px;">Welcome Back</h3>
+        <p style="color: var(--text-dim); margin-bottom: 40px;">Sign in to manage your empire.</p>
+        
+        <form>
+            <div style="text-align: left; margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Email Address</label>
+                <div style="position: relative;">
+                    <i class="fas fa-envelope" style="position: absolute; left: 15px; top: 15px; color: var(--text-dim);"></i>
+                    <input type="email" placeholder="name@company.com" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 15px 15px 15px 45px; border-radius: 12px; color: white; outline: none;">
+                </div>
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-dim); font-size: 0.9rem;">Password</label>
+                <div style="position: relative;">
+                    <i class="fas fa-lock" style="position: absolute; left: 15px; top: 15px; color: var(--text-dim);"></i>
+                    <input type="password" placeholder="••••••••" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 15px 15px 15px 45px; border-radius: 12px; color: white; outline: none;">
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-dim); cursor: pointer;">
+                    <input type="checkbox" style="accent-color: var(--primary);"> Remember me
+                </label>
+                <a href="#" style="color: var(--primary); font-size: 0.85rem; text-decoration: none;">Forgot password?</a>
+            </div>
+            
+            <button class="btn-modern btn-primary-modern" style="width: 100%; justify-content: center; padding: 15px; margin-bottom: 25px;">Sign In</button>
+            
+            <p style="color: var(--text-dim); font-size: 0.9rem;">Don't have an account? <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign up</a></p>
+        </form>
+    </div>
+</body>
+</html>
